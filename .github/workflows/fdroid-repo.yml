@@ -337,6 +337,7 @@ jobs:
           import shutil
           import subprocess
           from pathlib import Path
+          from urllib.request import Request, urlopen
 
           raw = subprocess.check_output(
               ["gh", "api", "--paginate", "--slurp",
@@ -383,6 +384,7 @@ jobs:
           import shutil
           import subprocess
           from pathlib import Path
+          from urllib.request import Request, urlopen
 
           raw = subprocess.check_output(
               ["gh", "api", "--paginate", "--slurp",
