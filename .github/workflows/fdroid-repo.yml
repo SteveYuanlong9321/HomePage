@@ -335,13 +335,16 @@ jobs:
           import json
           import re
           import shutil
+          import subprocess
           from pathlib import Path
-          from urllib.request import Request, urlopen
 
-          api = "https://api.github.com/repos/SteveYuanlong9321/AppSpace/releases?per_page=100"
-          req = Request(api, headers={"User-Agent": "Steve-FDroid-Repo"})
-          with urlopen(req, timeout=30) as response:
-              releases = json.load(response)
+          raw = subprocess.check_output(
+              ["gh", "api", "--paginate", "--slurp",
+               "repos/SteveYuanlong9321/AppSpace/releases?per_page=100"],
+              text=True,
+          )
+          pages = json.loads(raw)
+          releases = [release for page in pages for release in page]
 
           published = [r for r in releases if not r.get("draft") and not r.get("prerelease")]
           count = 0
@@ -378,13 +381,16 @@ jobs:
           import json
           import re
           import shutil
+          import subprocess
           from pathlib import Path
-          from urllib.request import Request, urlopen
 
-          api = "https://api.github.com/repos/SteveYuanlong9321/FastSend/releases?per_page=100"
-          req = Request(api, headers={"User-Agent": "Steve-FDroid-Repo"})
-          with urlopen(req, timeout=30) as response:
-              releases = json.load(response)
+          raw = subprocess.check_output(
+              ["gh", "api", "--paginate", "--slurp",
+               "repos/SteveYuanlong9321/FastSend/releases?per_page=100"],
+              text=True,
+          )
+          pages = json.loads(raw)
+          releases = [release for page in pages for release in page]
 
           published = [r for r in releases if not r.get("draft") and not r.get("prerelease")]
           count = 0
